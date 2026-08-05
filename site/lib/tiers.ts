@@ -26,7 +26,9 @@ export const TIERS: Tier[] = [
     id: "citizen",
     name: "Citizen",
     tagline: "Für alle, die mitspielen wollen — dauerhaft kostenlos.",
-    price: "0 €",
+    // spelled out rather than "0 €": the display face slashes its zero, which
+    // makes a lone "0 €" read as "Ø €" (average)
+    price: "Kostenlos",
     priceNote: "für immer, ohne Karte",
     accent: "#35e6ff",
     perks: [

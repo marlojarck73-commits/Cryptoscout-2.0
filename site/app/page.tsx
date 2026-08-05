@@ -379,18 +379,19 @@ export default async function HomePage() {
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           {TIERS.map((tier) => (
-            <Panel
-              key={tier.id}
-              ticks={tier.highlight}
-              className={`flex flex-col p-8 ${
-                tier.highlight ? "border-warp/45 bg-warp/[0.055] lg:-mt-4 lg:mb-4" : ""
-              }`}
-            >
+            // badge sits on the wrapper so the Panel's clip-path cannot cut it
+            <div key={tier.id} className={`relative ${tier.highlight ? "lg:-mt-4 lg:mb-4" : ""}`}>
               {tier.highlight && (
-                <span className="absolute -top-3 left-8 border border-warp/50 bg-void px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-warp">
+                <span className="absolute -top-3 left-8 z-10 border border-warp/50 bg-void px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-warp">
                   Beliebteste Wahl
                 </span>
               )}
+              <Panel
+                ticks={tier.highlight}
+                className={`flex h-full flex-col p-8 ${
+                  tier.highlight ? "border-warp/45 bg-warp/[0.055]" : ""
+                }`}
+              >
               <h3 className="font-display text-xl font-black tracking-wide" style={{ color: tier.accent }}>
                 {tier.name}
               </h3>
@@ -424,7 +425,8 @@ export default async function HomePage() {
               <Link href="/access" className={`mt-8 ${tier.highlight ? "btn-primary" : "btn-ghost"} w-full`}>
                 {tier.cta}
               </Link>
-            </Panel>
+              </Panel>
+            </div>
           ))}
         </div>
       </section>

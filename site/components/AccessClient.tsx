@@ -20,25 +20,32 @@ export default function AccessClient() {
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
         {TIERS.map((tier) => {
           const active = session?.tier === tier.id;
-          return (
-            <Panel
-              key={tier.id}
-              ticks={tier.highlight}
-              className={`relative flex flex-col p-8 ${
-                tier.highlight ? "border-warp/45 bg-warp/[0.055] lg:-mt-4 lg:mb-4" : ""
-              } ${active ? "!border-bio/60" : ""}`}
-            >
-              {tier.highlight && !active && (
-                <span className="absolute -top-3 left-8 border border-warp/50 bg-void px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-warp">
-                  Beliebteste Wahl
-                </span>
-              )}
-              {active && (
-                <span className="absolute -top-3 left-8 border border-bio/60 bg-void px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-bio">
-                  Aktive Stufe
-                </span>
-              )}
+          const badge = active
+            ? { label: "Aktive Stufe", className: "border-bio/60 text-bio" }
+            : tier.highlight
+              ? { label: "Beliebteste Wahl", className: "border-warp/50 text-warp" }
+              : null;
 
+          return (
+            // the badge lives on this wrapper, not on the Panel: the Panel's
+            // clip-path would cut off anything hanging over its edge
+            <div
+              key={tier.id}
+              className={`relative ${tier.highlight ? "lg:-mt-4 lg:mb-4" : ""}`}
+            >
+              {badge && (
+                <span
+                  className={`absolute -top-3 left-8 z-10 border bg-void px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] ${badge.className}`}
+                >
+                  {badge.label}
+                </span>
+              )}
+              <Panel
+                ticks={tier.highlight}
+                className={`flex h-full flex-col p-8 ${
+                  tier.highlight ? "border-warp/45 bg-warp/[0.055]" : ""
+                } ${active ? "!border-bio/60" : ""}`}
+              >
               <h3
                 className="font-display text-xl font-black tracking-wide"
                 style={{ color: tier.accent }}
@@ -84,7 +91,8 @@ export default function AccessClient() {
               >
                 {active ? "Aktiv" : tier.cta}
               </button>
-            </Panel>
+              </Panel>
+            </div>
           );
         })}
       </div>

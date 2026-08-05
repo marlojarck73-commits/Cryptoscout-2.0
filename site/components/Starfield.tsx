@@ -33,8 +33,10 @@ export default function Starfield() {
 
     const seed = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      // clientWidth excludes any scrollbar; using innerWidth here lets the
+      // canvas grow the document, which then grows innerWidth again
+      w = document.documentElement.clientWidth;
+      h = document.documentElement.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = `${w}px`;

@@ -63,6 +63,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* clip on the root as well as body: a fixed full-bleed layer must never be
+     able to widen the document and start a horizontal-scroll feedback loop */
+  overflow-x: clip;
 }
 
 body {
