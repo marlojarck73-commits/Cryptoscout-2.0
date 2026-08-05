@@ -1,3 +1,11 @@
+Dieses Repository enthält zwei unabhängige Projekte:
+
+- **`site/`** — ASCENDANCY, ein freemium Community-Hub für die
+  Stellaris-Community (Next.js 15). Eigene Anleitung: [`site/README.md`](site/README.md).
+- **Root** — CryptoScout, siehe unten.
+
+---
+
 CryptoScout - quickstart
 ------------------------
 
